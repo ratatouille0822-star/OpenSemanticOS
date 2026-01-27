@@ -1,60 +1,69 @@
-const features = [
-  {
-    title: '本体与数据源上传',
-    desc: '支持上传 OWL/RDF/TTL 与 CSV/XLSX/JDBC 配置。'
-  },
-  {
-    title: '自动匹配与映射',
-    desc: '分群 + 群内匹配策略，输出 Mapping 配置。'
-  },
-  {
-    title: '受控语义查询',
-    desc: 'NL -> DSL -> Guard -> SPARQL -> Ontop。'
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { apiFetch, getToken, setToken } from './api.js'
+import Layout from './components/Layout.jsx'
+import Admin from './pages/Admin.jsx'
+import Login from './pages/Login.jsx'
+import Project from './pages/Project.jsx'
+
+function AppRoutes() {
+  const navigate = useNavigate()
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  const fetchUser = async () => {
+    const token = getToken()
+    if (!token) {
+      setLoading(false)
+      return
+    }
+    try {
+      const data = await apiFetch('/api/auth/me')
+      setUser(data)
+    } catch {
+      setToken(null)
+      setUser(null)
+    } finally {
+      setLoading(false)
+    }
   }
-]
+
+  useEffect(() => {
+    fetchUser()
+  }, [])
+
+  const handleLogin = async () => {
+    await fetchUser()
+    navigate('/project')
+  }
+
+  const handleLogout = () => {
+    setToken(null)
+    setUser(null)
+    navigate('/login')
+  }
+
+  if (loading) {
+    return <div className="page">加载中...</div>
+  }
+
+  return (
+    <Routes>
+      <Route path="/login" element={user ? <Navigate to="/project" /> : <Login onLogin={handleLogin} />} />
+      <Route element={user ? <Layout user={user} onLogout={handleLogout} /> : <Navigate to="/login" />}>
+        <Route path="/project" element={<Project />} />
+        <Route path="/admin" element={<Admin user={user} />} />
+      </Route>
+      <Route path="/" element={<Navigate to={user ? '/project' : '/login'} />} />
+    </Routes>
+  )
+}
 
 function App() {
   return (
-    <div className="app">
-      <header className="hero">
-        <div>
-          <p className="eyebrow">OpenSemanticOS</p>
-          <h1>语义查询操作系统原型</h1>
-          <p className="subtitle">
-            以 Query Ontology 作为最小语义接口，借助 Semantic Guard
-            实现可控、可审计的自然语言查询。
-          </p>
-        </div>
-        <div className="status">
-          <p>服务状态</p>
-          <div className="pill">Gateway: ok</div>
-          <div className="pill">Ontop: unknown</div>
-          <div className="pill">LLM: unknown</div>
-        </div>
-      </header>
-
-      <section className="grid">
-        {features.map((item) => (
-          <div className="card" key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-            <button type="button">进入</button>
-          </div>
-        ))}
-      </section>
-
-      <section className="workflow">
-        <h2>查询链路</h2>
-        <div className="flow">
-          <span>NL</span>
-          <span>DSL</span>
-          <span>Guard</span>
-          <span>SPARQL</span>
-          <span>Ontop</span>
-          <span>Result</span>
-        </div>
-      </section>
-    </div>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   )
 }
 

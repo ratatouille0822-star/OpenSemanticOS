@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: opensemantic-postgres
+    environment:
+      POSTGRES_USER: opensemantic
+      POSTGRES_PASSWORD: opensemantic
+      POSTGRES_DB: opensemantic
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../data/postgres:/var/lib/postgresql
+
+  ontop:
+    image: ontop/ontop:5.1.0
+    container_name: opensemantic-ontop
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../data/ontop:/opt/ontop/input
+      - ../data/ontop/postgresql.jar:/opt/ontop/lib/postgresql.jar
+    entrypoint:
+      - /opt/ontop/ontop
+    command:
+      - endpoint
+      - --properties=/opt/ontop/input/ontop.properties
+      - --mapping=/opt/ontop/input/mapping.obda
+      - --ontology=/opt/ontop/input/ontology.owl
+      - --port=8080

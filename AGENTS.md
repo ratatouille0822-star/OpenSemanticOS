@@ -10,10 +10,12 @@
 如果采用不同结构，请在此处补充具体路径说明。
 
 ## 构建、测试与开发命令
-目前未配置构建或测试命令。若引入工具，建议统一入口并记录在此处。示例：
-- `make build`：编译或打包项目。
-- `make test` 或 `npm test`：运行完整测试集。
-- `make dev` 或 `npm run dev`：启动本地开发服务。
+当前常用命令：
+- `docker compose -f infra/docker-compose.yml up -d`：启动 Postgres 与 Ontop。
+- `python scripts/init_db.py`：初始化数据库与管理员账号。
+- `uvicorn src.backend.main:app --reload --port 8000`：启动后端服务。
+- `npm --prefix src/frontend install`：安装前端依赖。
+- `npm --prefix src/frontend run dev`：启动前端开发服务。
 
 ## 编码风格与命名规范
 除非引入格式化工具，默认 JS/TS 使用 2 空格缩进，Python 使用 4 空格缩进。
@@ -113,7 +115,6 @@
 他上传了已经编辑好的本体文件，并上传数据文件，或JDBC连接，选择数据库中的表进行匹配
 匹配好后,点击下一步，ONTOP进行虚拟ABOX生成和推理，并准备好进行提问
 一切就绪后，开始提问，LLM进行SPARQL生成，并把生成的SPARQL打印在网页，并提供结果返回。
-
 
 
 

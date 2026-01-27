@@ -158,6 +158,11 @@
 - `GUARD_BLACKLISTED_KEYWORD`：命中黑名单关键字。
 
 ### 9.4 接口说明（关键字段）
+- `POST /api/auth/login`：登录，返回 JWT。
+- `GET /api/auth/me`：获取当前用户信息。
+- `POST /api/auth/users`：管理员创建用户。
+- `POST /api/projects`：创建工程（长/短模式）。
+- `GET /api/projects`：获取用户工程列表。
 - `POST /api/ontology/upload`：上传 TBox，返回 `ontologyId` 与版本号。
 - `POST /api/datasource/upload`：上传文件或 JDBC 配置，返回 `datasourceId`。
 - `POST /api/mapping/auto-match`：输入 `ontologyId` 与 `datasourceId`，返回 Mapping。
@@ -167,6 +172,12 @@
 - `POST /api/query/execute`：输入 SPARQL，返回结果集与摘要。
 - `POST /api/materialize`：输入 Mapping，输出 RDF 文件地址。
 - `GET /api/admin/health`：返回各服务心跳与状态。
+- `POST /api/admin/llm-config`：配置 LLM（通义）参数。
+- `POST /api/admin/llm-test`：LLM 连通性测试。
+- `GET /api/admin/sensitive-words`：获取敏感词列表。
+- `POST /api/admin/sensitive-words`：新增敏感词。
+- `GET /api/admin/skills`：获取 Skill 列表。
+- `POST /api/admin/skills`：新增 Skill。
 
 ## 10. 模块输入输出与依赖矩阵
 | 模块 | 主要输入 | 主要输出 | 依赖 |

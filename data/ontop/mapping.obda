@@ -1,0 +1,8 @@
+[PrefixDeclaration]
+:       http://example.com/ontology#
+
+[MappingDeclaration] @collection [[
+mappingId   demo
+target      :设备/{id} a :设备 .
+source      SELECT 1 AS id
+]]

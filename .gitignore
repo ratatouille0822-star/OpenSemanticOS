@@ -6,3 +6,7 @@ __pycache__/
 .env.*
 node_modules/
 dist/
+data/postgres/
+data/materialized/
+data/uploads/
+data/ontop/postgresql.jar
